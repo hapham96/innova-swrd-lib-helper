@@ -1,0 +1,29 @@
+{
+  "name": "innova-swrd-lib-helper",
+  "version": "1.0.22",
+  "authors": "HaPham",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "build:release": "npm run clean && npm run build && npm publish --access public",
+    "release:patch": "npm version patch && npm run build:release",
+    "release:major": "npm version major && npm run build:release"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@angular/common": "^18.0.1",
+    "@angular/core": "^18.0.1",
+    "@angular/forms": "^18.0.1",
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=7.0.0 <19.0.0",
+    "@angular/core": ">=7.0.0 <19.0.0",
+    "@angular/forms": ">=7.0.0 <19.0.0"
+  }
+}
