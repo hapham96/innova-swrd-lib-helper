@@ -6,6 +6,11 @@ import {
 export const MILE_TO_KM_RATE = 1.60934;
 export const MAX_MILEAGE_VALUE = 999999;
 export const MAX_MILEAGE_VALUE_KM = MAX_MILEAGE_VALUE * MILE_TO_KM_RATE;
+export const MAX_DTC_LENGTH = 5;
+export const REGEX_PATTERN_EMAIL = /^\w+([\.-]?\w+)*@\w+([\.-]{1}\w+)+$/;
+export const REGEX_VEHICLE_NICKNAME = /^[a-zA-Z0-9\-_ ]+$/;
+export const NOT_ALPHABET_REGEX = /[^a-zA-Z ]/g;
+export const MULTIPLE_SPACES_REGEX = /  +/g;
 
 export function ValidateVin(control: AbstractControl) {
   let re = new RegExp('^[a-zA-Z0-9]{17}$');
@@ -84,3 +89,21 @@ export function compareValue(controlName: string, matchingControlName: string) {
     }
   };
 }
+
+export function dtcValidator(control: AbstractControl) {
+  const regexStringCode = new RegExp(
+    /^[p|u|b|c|P|U|B|C]{1}[0-3]{1}[0-7,a-fA-F]{1}[0-9]{2}$/g
+  );
+  if (
+    !control?.value ||
+    control.value?.length > MAX_DTC_LENGTH ||
+    (control.value?.length && !regexStringCode.test(control.value))
+  ) {
+    return { invalidCode: true };
+  }
+  return null;
+}
+
+export const formatInputAlphabet = (input: any) =>
+  input.replace(NOT_ALPHABET_REGEX, '').replace(MULTIPLE_SPACES_REGEX, ' ');
+
